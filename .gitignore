@@ -1,0 +1,13 @@
+# Maven
+target/
+*.war
+*.jar
+
+# Node.js (Vue)
+node_modules/
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
