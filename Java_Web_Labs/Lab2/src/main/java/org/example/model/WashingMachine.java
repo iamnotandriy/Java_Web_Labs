@@ -22,6 +22,7 @@ public class WashingMachine {
         this.price = price;
     }
 
+    //getters
     public int getId() {
         return id;
     }
@@ -40,6 +41,23 @@ public class WashingMachine {
 
     public double getPrice() {
         return price;
+    }
+
+    //setters
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
+
+    public void setCapacityKg(int capacityKg) {
+        this.capacityKg = capacityKg;
     }
 
     public void setPrice(double price) {
