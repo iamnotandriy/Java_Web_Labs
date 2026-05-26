@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Халепа!</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        />
+    </head>
+    <body class="bg-light">
+        <div class="container mt-5 text-center">
+            <div class="alert alert-danger shadow-sm">
+                <h1 class="display-4">Щось пішло не так ❌</h1>
+                <p class="lead mt-3" th:text="${message}">Текст помилки</p>
+                <hr />
+                <a href="/items" class="btn btn-primary"
+                    >Повернутися на головну</a
+                >
+            </div>
+        </div>
+    </body>
+</html>

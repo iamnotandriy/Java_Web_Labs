@@ -1,11 +1,10 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "axios"; // Підключаємо Axios
+import axios from "axios";
 
 const games = ref([]);
 const form = ref({ name: "", description: "", imageUrl: "" });
 
-// GET-запит (отримання даних) [cite: 166-167]
 const fetchGames = async () => {
     try {
         const response = await axios.get("http://localhost:8080/api/items");
@@ -15,32 +14,29 @@ const fetchGames = async () => {
     }
 };
 
-// POST-запит (додавання даних) [cite: 168-169]
 const addGame = async () => {
     try {
         const response = await axios.post(
             "http://localhost:8080/api/items",
             form.value,
         );
-        games.value.push(response.data); // Додаємо нову гру в масив
-        form.value = { name: "", description: "", imageUrl: "" }; // Очищаємо форму
+        games.value.push(response.data);
+        form.value = { name: "", description: "", imageUrl: "" };
     } catch (error) {
         console.error("Помилка додавання", error);
     }
 };
 
-// DELETE-запит (видалення гри)
 const deleteGame = async (id) => {
     try {
         await axios.delete(`http://localhost:8080/api/items/${id}`);
-        // Видаляємо гру з локального масиву після успішного видалення на сервері
+
         games.value = games.value.filter((game) => game.id !== id);
     } catch (error) {
         console.error("Помилка видалення", error);
     }
 };
 
-// Завантажуємо ігри при відкритті сторінки
 onMounted(fetchGames);
 </script>
 
